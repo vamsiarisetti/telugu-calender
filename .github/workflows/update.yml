@@ -1,0 +1,42 @@
+name: Update Panchangam Calendar
+
+on:
+  schedule:
+    # Runs on the 1st of every month at midnight UTC
+    - cron: "0 0 1 * *"
+  workflow_dispatch: # Enables the manual "Run workflow" button on GitHub
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install pyswisseph
+
+      - name: Generate Calendar
+        run: |
+          mkdir -p docs
+          python generate_calendar.py
+
+      - name: Commit and Push Changes
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add docs/vratam.ics
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Auto-update calendar: $(date +'%Y-%m-%d')"
+            git push
+          fi
