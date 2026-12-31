@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telugu Panchangam - Hyderabad</title>
+    <style>
+        :root {
+            --maroon: #802316;
+            --maroon-dark: #61180e;
+            --bg-page: #fbf8f3;
+            --bg-card: #ffffff;
+            --text-dark: #222222;
+            --text-muted: #555555;
+            --green: #2e7d32;
+            --red: #c62828;
+            --gold: #d4af37;
+            --bg-green: #f1f8e9;
+            --bg-red: #ffebee;
+            --bg-gold: #fffbeb;
+            --border-gold: #f59e0b;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 16px;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .header-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            gap: 12px;
+        }
+        h1 {
+            font-size: 26px;
+            margin: 0;
+            font-family: Georgia, serif;
+            color: var(--maroon);
+        }
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff;
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 1px solid #e2d8c9;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .btn {
+            background: #fff;
+            border: 1px solid #d1c4b2;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-dark);
+            transition: all 0.2s;
+        }
+        .btn:hover {
+            background: #f7f3eb;
+            border-color: var(--maroon);
+        }
+        .date-picker-input {
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--maroon);
+            cursor: pointer;
+            outline: none;
+            padding: 4px;
+            font-family: inherit;
+        }
+
+        .flash-banner {
+            display: none;
+            background: linear-gradient(135deg, #b42b15, #802316, #b42b15);
+            color: white;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 16px;
+            text-align: center;
+            border: 2px solid var(--border-gold);
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.4);
+            animation: pulse-border 2s infinite alternate;
+        }
+        @keyframes pulse-border {
+            0% { box-shadow: 0 0 8px rgba(245, 158, 11, 0.3); }
+            100% { box-shadow: 0 0 20px rgba(245, 158, 11, 0.7); }
+        }
+        .flash-banner h2 {
+            margin: 0 0 4px 0;
+            font-size: 18px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .flash-banner .sub {
+            font-size: 13px;
+            opacity: 0.95;
+        }
+        .flash-badge {
+            background: #f59e0b;
+            color: #781c0e;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 20px;
+        }
+        @media (max-width: 850px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .dashboard-content {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .banner {
+            background: var(--maroon);
+            color: white;
+            border-radius: 12px;
+            padding: 22px;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .banner h2 {
+            font-size: 24px;
+            margin: 0 0 8px 0;
+            font-family: Georgia, serif;
+        }
+        .banner .details {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 6px;
+        }
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 10px;
+        }
+        .astro-card {
+            background: #fff;
+            border: 1px solid #ebd9c5;
+            border-radius: 8px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .astro-card .val {
+            font-size: 15px;
+            font-weight: 600;
+        }
+        .astro-card .lbl {
+            font-size: 10px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+        .limbs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+        .limb-card {
+            background: var(--bg-card);
+            border: 1px solid #e0d5c5;
+            border-radius: 8px;
+            padding: 14px;
+            transition: all 0.2s;
+        }
+        .limb-card.target-matched {
+            background: var(--bg-gold);
+            border: 2px solid var(--border-gold);
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.2);
+            animation: pulse-target 2s infinite alternate;
+        }
+        @keyframes pulse-target {
+            0% { border-color: #f59e0b; }
+            100% { border-color: #d97706; }
+        }
+        .limb-card .label {
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 0.8px;
+            margin-bottom: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .limb-card .target-badge {
+            background: #f59e0b;
+            color: #781c0e;
+            font-size: 9px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .limb-card .value {
+            font-size: 17px;
+            font-weight: bold;
+            color: var(--maroon);
+            margin-bottom: 6px;
+        }
+        .limb-card .time {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin: 16px 0 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .section-title.auspicious { color: var(--green); }
+        .section-title.avoid { color: var(--red); }
+        .timing-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 10px;
+        }
+        .timing-card {
+            background: var(--bg-card);
+            border-radius: 8px;
+            padding: 12px;
+            border: 1px solid #e0e0e0;
+        }
+        .auspicious .timing-card {
+            background: var(--bg-green);
+            border-color: #c5e1a5;
+        }
+        .avoid .timing-card {
+            background: var(--bg-red);
+            border-color: #ffcdd2;
+        }
+        .timing-card .name {
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+        .timing-card .val {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .sidebar {
+            background: #fff;
+            border: 1px solid #e2d8c9;
+            border-radius: 12px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            height: fit-content;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+        .sidebar h3 {
+            margin: 0;
+            font-size: 15px;
+            font-weight: bold;
+            color: var(--maroon);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border-bottom: 1px solid #ebd9c5;
+            padding-bottom: 8px;
+        }
+        .target-section {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .target-section .section-lbl {
+            font-size: 11px;
+            font-weight: bold;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .tag-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .tag {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fbf6ee;
+            border: 1px solid #ebd9c5;
+            border-radius: 6px;
+            padding: 6px 10px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .tag button {
+            background: none;
+            border: none;
+            color: #991b1b;
+            font-size: 14px;
+            cursor: pointer;
+            padding: 0 4px;
+            font-weight: bold;
+        }
+        .tag button:hover {
+            color: #ef4444;
+        }
+        .add-form {
+            display: flex;
+            gap: 6px;
+            margin-top: 4px;
+        }}
+        .add-select {
+            flex: 1;
+            font-size: 12px;
+            padding: 5px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+        }
+        .btn-add {
+            background: var(--maroon);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 5px 10px;
+            font-size: 12px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .btn-add:hover {
+            background: var(--maroon-dark);
+        }
+        footer {
+            margin-top: 40px;
+            border-top: 1px solid #e2d8c9;
+            padding-top: 16px;
+            font-size: 12px;
+            color: var(--text-muted);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header-bar">
+        <div>
+            <h1>Telugu Panchangam - Hyderabad</h1>
+            <div style="font-size: 12px; color: var(--text-muted);">📍 Hyderabad, Telangana • Drik Ganita • IST</div>
+        </div>
+        <div class="nav-controls">
+            <button class="btn" onclick="adjustDate(-1)">◀ Previous</button>
+            <input type="date" id="dateSelector" class="date-picker-input" onchange="setDateFromPicker(this.value)">
+            <button class="btn" onclick="setToday()">Today</button>
+            <button class="btn" onclick="adjustDate(1)">Next ▶</button>
+        </div>
+    </div>
+
+    <!-- Pulse Flashing Alert Banner -->
+    <div id="flashAlert" class="flash-banner">
+        <h2>✨ <span class="flash-badge">TARGET DAY ACTIVE</span> <span id="flashTargets"></span> ✨</h2>
+        <div class="sub">Auspicious monitored day is active. Fasting / star observance recommended.</div>
+    </div>
+
+    <div class="main-layout">
+        <div class="dashboard-content">
+            <div class="banner">
+                <h2 id="dispFullDate">Loading...</h2>
+                <div class="details" id="dispSamvatsara">...</div>
+                <div class="details" id="dispMaasam">...</div>
+            </div>
+
+            <div class="grid-4">
+                <div class="astro-card">
+                    <div>🌅</div>
+                    <div>
+                        <div class="lbl">Sunrise</div>
+                        <div class="val" id="dispSunrise">...</div>
+                    </div>
+                </div>
+                <div class="astro-card">
+                    <div>🌇</div>
+                    <div>
+                        <div class="lbl">Sunset</div>
+                        <div class="val" id="dispSunset">...</div>
+                    </div>
+                </div>
+                <div class="astro-card">
+                    <div>🌙</div>
+                    <div>
+                        <div class="lbl">Moonrise</div>
+                        <div class="val" id="dispMoonrise">...</div>
+                    </div>
+                </div>
+                <div class="astro-card">
+                    <div>🌖</div>
+                    <div>
+                        <div class="lbl">Moonset</div>
+                        <div class="val" id="dispMoonset">...</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="limbs-grid">
+                <div class="limb-card" id="cardTithi">
+                    <div class="label">Tithi <span id="badgeTithi" class="target-badge" style="display:none;">🎯 TARGET</span></div>
+                    <div class="value" id="dispTithi">...</div>
+                    <div class="time">Active through the day</div>
+                </div>
+                <div class="limb-card" id="cardNakshatra">
+                    <div class="label">Nakshatra <span id="badgeNakshatra" class="target-badge" style="display:none;">🎯 TARGET</span></div>
+                    <div class="value" id="dispNakshatra">...</div>
+                    <div class="time">Lunar star of the day</div>
+                </div>
+                <div class="limb-card">
+                    <div class="label">Nitya Yoga</div>
+                    <div class="value" id="dispYoga">...</div>
+                    <div class="time">Yoga of the day</div>
+                </div>
+                <div class="limb-card">
+                    <div class="label">Karana & Lagnam</div>
+                    <div class="value" id="dispLagnam">...</div>
+                    <div class="time" id="dispKarana">...</div>
+                </div>
+            </div>
+
+            <div class="section-title auspicious">🟢 Auspicious Timings</div>
+            <div class="timing-row auspicious">
+                <div class="timing-card">
+                    <div class="name">Brahma Muhurta</div>
+                    <div class="val" id="dispBrahma">...</div>
+                </div>
+                <div class="timing-card">
+                    <div class="name">Amrita Kalam</div>
+                    <div class="val" id="dispAmrita">...</div>
+                </div>
+                <div class="timing-card">
+                    <div class="name">Abhijit Muhurta</div>
+                    <div class="val" id="dispAbhijit">...</div>
+                </div>
+            </div>
+
+            <div class="section-title avoid">🔴 Avoid Timings</div>
+            <div class="timing-row avoid">
+                <div class="timing-card">
+                    <div class="name">Rahu Kalam</div>
+                    <div class="val" id="dispRahu">...</div>
+                </div>
+                <div class="timing-card">
+                    <div class="name">Yamagandam</div>
+                    <div class="val" id="dispYama">...</div>
+                </div>
+                <div class="timing-card">
+                    <div class="name">Gulika Kalam</div>
+                    <div class="val" id="dispGulika">...</div>
+                </div>
+                <div class="timing-card">
+                    <div class="name">Durmuhurtham</div>
+                    <div class="val" id="dispDur">...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Target Reminder Manager Sidebar -->
+        <div class="sidebar">
+            <h3>🎯 Target Reminder Manager</h3>
+            <div style="font-size: 11px; color: var(--text-muted); line-height: 1.4;">
+                Add or delete monitored Tithis & Nakshatrams. Targets automatically flash on dashboard!
+            </div>
+
+            <div class="target-section">
+                <div class="section-lbl">Target Tithis</div>
+                <div id="targetTithisList" class="tag-list"></div>
+                <div class="add-form">
+                    <select id="selectTithi" class="add-select"></select>
+                    <button class="btn-add" onclick="addTarget('tithi')">+ Add</button>
+                </div>
+            </div>
+
+            <div class="target-section">
+                <div class="section-lbl">Target Nakshatrams</div>
+                <div id="targetNakshatrasList" class="tag-list"></div>
+                <div class="add-form">
+                    <select id="selectNakshatra" class="add-select"></select>
+                    <button class="btn-add" onclick="addTarget('nakshatra')">+ Add</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Interactive Panchangam • Hyderabad (17.385° N, 78.487° E) • Swiss Ephemeris • telugu-calender
+    </footer>
+</div>
+
+<script>
+        const ALL_TITHIS = [
+            "Shukla Pratipada", "Shukla Dvitiya", "Shukla Tritiya", "Shukla Chaturthi", "Shukla Panchami",
+            "Shukla Shashti", "Shukla Saptami", "Shukla Ashtami", "Shukla Navami", "Shukla Dashami",
+            "Shukla Ekadashi", "Shukla Dvadashi", "Shukla Trayodashi", "Shukla Chaturdashi", "Purnima",
+            "Krishna Pratipada", "Krishna Dvitiya", "Krishna Tritiya", "Krishna Chaturthi", "Krishna Panchami",
+            "Krishna Shashti", "Krishna Saptami", "Krishna Ashtami", "Krishna Navami", "Krishna Dashami",
+            "Krishna Ekadashi", "Krishna Dvadashi", "Krishna Trayodashi", "Krishna Chaturdashi", "Amavasya"
+        ];
+
+        const ALL_NAKSHATRAS = [
+            "Ashwini", "Bharani", "Krittika", "Rohini", "Mrigashira", "Ardra", "Punarvasu",
+            "Pushya", "Ashlesha", "Magha", "Purva Phalguni", "Uttara Phalguni", "Hasta", "Chitra", "Swathi",
+            "Vishakha", "Anuradha", "Jyeshtha", "Mula", "Purva Ashadha", "Uttara Ashadha", "Shravana",
+            "Dhanishta", "Shatabhisha", "Purva Bhadrapada", "Uttara Bhadrapada", "Revati"
+        ];
+
+        let userTargets = {
+            tithis: ["Shukla Ekadashi", "Krishna Ekadashi"],
+            nakshatras: ["Punarvasu", "Swathi"]
+        };
+
+        if (localStorage.getItem("telugu_calender_targets")) {
+            userTargets = JSON.parse(localStorage.getItem("telugu_calender_targets"));
+        }
+
+        let panchangamData = {};
+        let currentDateStr = new Date().toISOString().split('T')[0];
+
+        async function init() {
+            populateSelects();
+            renderTargetsUI();
+            try {
+                const res = await fetch('panchangam_data.json');
+                panchangamData = await res.json();
+            } catch (err) {
+                console.error("Could not fetch panchangam_data.json", err);
+            }
+            updateUI(currentDateStr);
+        }
+
+        function populateSelects() {
+            const tSel = document.getElementById("selectTithi");
+            tSel.innerHTML = "";
+            ALL_TITHIS.forEach(t => {
+                const opt = document.createElement("option");
+                opt.value = t; opt.textContent = t; tSel.appendChild(opt);
+            });
+
+            const nSel = document.getElementById("selectNakshatra");
+            nSel.innerHTML = "";
+            ALL_NAKSHATRAS.forEach(n => {
+                const opt = document.createElement("option");
+                opt.value = n; opt.textContent = n; nSel.appendChild(opt);
+            });
+        }
+
+        function renderTargetsUI() {
+            const tList = document.getElementById("targetTithisList");
+            tList.innerHTML = "";
+            userTargets.tithis.forEach(t => {
+                const div = document.createElement("div");
+                div.className = "tag";
+                div.innerHTML = `<span>${t}</span><button onclick="removeTarget('tithi', '${t}')">×</button>`;
+                tList.appendChild(div);
+            });
+
+            const nList = document.getElementById("targetNakshatrasList");
+            nList.innerHTML = "";
+            userTargets.nakshatras.forEach(n => {
+                const div = document.createElement("div");
+                div.className = "tag";
+                div.innerHTML = `<span>${n}</span><button onclick="removeTarget('nakshatra', '${n}')">×</button>`;
+                nList.appendChild(div);
+            });
+        }
+
+        function saveTargets() {
+            localStorage.setItem("telugu_calender_targets", JSON.stringify(userTargets));
+            renderTargetsUI();
+            updateUI(currentDateStr);
+        }
+
+        function removeTarget(type, name) {
+            if (type === 'tithi') {
+                userTargets.tithis = userTargets.tithis.filter(x => x !== name);
+            } else {
+                userTargets.nakshatras = userTargets.nakshatras.filter(x => x !== name);
+            }
+            saveTargets();
+        }
+
+        function addTarget(type) {
+            if (type === 'tithi') {
+                const val = document.getElementById("selectTithi").value;
+                if (!userTargets.tithis.includes(val)) userTargets.tithis.push(val);
+            } else {
+                const val = document.getElementById("selectNakshatra").value;
+                if (!userTargets.nakshatras.includes(val)) userTargets.nakshatras.push(val);
+            }
+            saveTargets();
+        }
+
+        function updateUI(dateKey) {
+            document.getElementById("dateSelector").value = dateKey;
+            const dayData = panchangamData[dateKey];
+            if (!dayData) {
+                document.getElementById("dispFullDate").textContent = "Data out of bounds";
+                return;
+            }
+
+            document.getElementById("dispFullDate").textContent = dayData.fullDate;
+            document.getElementById("dispSamvatsara").textContent = `${dayData.samvatsara} • ${dayData.ayanam} • ${dayData.ritu}`;
+            document.getElementById("dispMaasam").textContent = `${dayData.maasam} • ${dayData.paksham} • ${dayData.weekday}`;
+
+            document.getElementById("dispSunrise").textContent = dayData.sunrise;
+            document.getElementById("dispSunset").textContent = dayData.sunset;
+            document.getElementById("dispMoonrise").textContent = dayData.moonrise;
+            document.getElementById("dispMoonset").textContent = dayData.moonset;
+
+            document.getElementById("dispTithi").textContent = dayData.tithi;
+            document.getElementById("dispNakshatra").textContent = dayData.nakshatra;
+            document.getElementById("dispYoga").textContent = dayData.yoga;
+            document.getElementById("dispKarana").textContent = `Karana: ${dayData.karana}`;
+            document.getElementById("dispLagnam").textContent = `${dayData.lagnam} Lagnam`;
+
+            document.getElementById("dispBrahma").textContent = dayData.brahma;
+            document.getElementById("dispAmrita").textContent = dayData.amrita;
+            document.getElementById("dispAbhijit").textContent = dayData.abhijit;
+            document.getElementById("dispRahu").textContent = dayData.rahu;
+            document.getElementById("dispYama").textContent = dayData.yama;
+            document.getElementById("dispGulika").textContent = dayData.gulika;
+            document.getElementById("dispDur").textContent = dayData.dur;
+
+            // Target check & Highlights
+            const tithiMatched = userTargets.tithis.includes(dayData.tithi);
+            const nakshatraMatched = userTargets.nakshatras.some(n => dayData.nakshatra.includes(n));
+
+            const cardT = document.getElementById("cardTithi");
+            const badgeT = document.getElementById("badgeTithi");
+            if (tithiMatched) {
+                cardT.classList.add("target-matched");
+                badgeT.style.display = "inline-block";
+            } else {
+                cardT.classList.remove("target-matched");
+                badgeT.style.display = "none";
+            }
+
+            const cardN = document.getElementById("cardNakshatra");
+            const badgeN = document.getElementById("badgeNakshatra");
+            if (nakshatraMatched) {
+                cardN.classList.add("target-matched");
+                badgeN.style.display = "inline-block";
+            } else {
+                cardN.classList.remove("target-matched");
+                badgeN.style.display = "none";
+            }
+
+            const flash = document.getElementById("flashAlert");
+            const flashTxt = document.getElementById("flashTargets");
+            if (tithiMatched || nakshatraMatched) {
+                let matches = [];
+                if (tithiMatched) matches.push(`🎯 ${dayData.tithi}`);
+                if (nakshatraMatched) matches.push(`🎯 ${dayData.nakshatra}`);
+                flashTxt.textContent = matches.join(" & ");
+                flash.style.display = "block";
+            } else {
+                flash.style.display = "none";
+            }
+        }
+
+        function adjustDate(offset) {
+            const d = new Date(currentDateStr);
+            d.setDate(d.getDate() + offset);
+            currentDateStr = d.toISOString().split('T')[0];
+            updateUI(currentDateStr);
+        }
+
+        function setDateFromPicker(val) {
+            currentDateStr = val;
+            updateUI(currentDateStr);
+        }
+
+        function setToday() {
+            currentDateStr = new Date().toISOString().split('T')[0];
+            updateUI(currentDateStr);
+        }
+
+        init();
+    </script>
+</body>
+</html>
